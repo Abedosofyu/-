@@ -1,0 +1,43 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.iml
+
+# Build outputs
+**/target/
+**/build/
+**/dist/
+**/node_modules/
+**/logs/
+**/out/
+**/.cache/
+**/archive-tmp/
+**/classes/
+**/generated-sources/
+**/maven-status/
+**/tmp/
+**/.m2/
+**/release/
+
+# Package archives
+*.jar
+*.war
+*.ear
+*.zip
+*.7z
+*.tar
+*.gz
+*.rar
+
+# Local env files
+.env
+.env.*
+
+# Front-end temporary files
+.frontend-
+.workbuddy/
+**/run-logs/

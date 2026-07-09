@@ -1,0 +1,160 @@
+
+> CRM@11.0.0 dev
+> set NODE_OPTIONS=--openssl-legacy-provider && webpack-dev-server --inline --progress --config build/webpack.dev.conf.js
+
+ DONE  Compiled successfully in 88186ms00:38:01
+
+ I  Your application is running here: http://127.0.0.1:8449
+ WAIT  Compiling...01:04:48
+
+ DONE  Compiled successfully in 6298ms01:04:55
+
+ I  Your application is running here: http://127.0.0.1:8449
+ WAIT  Compiling...01:09:54
+
+ DONE  Compiled successfully in 6678ms01:10:01
+
+ I  Your application is running here: http://127.0.0.1:8449
+ WAIT  Compiling...11:56:01
+
+ DONE  Compiled successfully in 6827ms11:56:08
+
+ I  Your application is running here: http://127.0.0.1:8449
+ WAIT  Compiling...12:12:29
+
+ DONE  Compiled successfully in 6358ms12:12:36
+
+ I  Your application is running here: http://127.0.0.1:8449
+ WAIT  Compiling...12:23:54
+
+ DONE  Compiled successfully in 11350ms12:24:06
+
+ I  Your application is running here: http://127.0.0.1:8449
+ WAIT  Compiling...12:24:37
+
+ DONE  Compiled successfully in 6287ms12:24:44
+
+ I  Your application is running here: http://127.0.0.1:8449
+ WAIT  Compiling...12:25:24
+
+ DONE  Compiled successfully in 6077ms12:25:30
+
+ I  Your application is running here: http://127.0.0.1:8449
+ WAIT  Compiling...12:26:24
+
+ DONE  Compiled successfully in 12188ms12:26:37
+
+ I  Your application is running here: http://127.0.0.1:8449
+ WAIT  Compiling...12:26:37
+
+ DONE  Compiled successfully in 12582ms12:26:50
+
+ I  Your application is running here: http://127.0.0.1:8449
+ WAIT  Compiling...12:27:16
+
+ DONE  Compiled successfully in 12262ms12:27:28
+
+ I  Your application is running here: http://127.0.0.1:8449
+ WAIT  Compiling...12:27:59
+
+ DONE  Compiled successfully in 12494ms12:28:12
+
+ I  Your application is running here: http://127.0.0.1:8449
+ WAIT  Compiling...12:28:12
+
+ DONE  Compiled successfully in 12407ms12:28:25
+
+ I  Your application is running here: http://127.0.0.1:8449
+ WAIT  Compiling...12:28:56
+
+ DONE  Compiled successfully in 12141ms12:29:08
+
+ I  Your application is running here: http://127.0.0.1:8449
+ WAIT  Compiling...12:29:10
+
+ DONE  Compiled successfully in 11962ms12:29:22
+
+ I  Your application is running here: http://127.0.0.1:8449
+ WAIT  Compiling...12:29:22
+
+ DONE  Compiled successfully in 11846ms12:29:35
+
+ I  Your application is running here: http://127.0.0.1:8449
+ WAIT  Compiling...12:29:35
+
+ DONE  Compiled successfully in 11611ms12:29:47
+
+ I  Your application is running here: http://127.0.0.1:8449
+ WAIT  Compiling...12:30:15
+
+ DONE  Compiled successfully in 11247ms12:30:26
+
+ I  Your application is running here: http://127.0.0.1:8449
+ WAIT  Compiling...12:30:29
+
+ DONE  Compiled successfully in 11030ms12:30:40
+
+ I  Your application is running here: http://127.0.0.1:8449
+ WAIT  Compiling...12:43:06
+
+ DONE  Compiled successfully in 12718ms12:43:19
+
+ I  Your application is running here: http://127.0.0.1:8449
+ WAIT  Compiling...12:43:31
+
+ DONE  Compiled successfully in 12001ms12:43:44
+
+ I  Your application is running here: http://127.0.0.1:8449
+ WAIT  Compiling...12:45:01
+
+ DONE  Compiled successfully in 12342ms12:45:14
+
+ I  Your application is running here: http://127.0.0.1:8449
+ WAIT  Compiling...12:47:44
+
+ DONE  Compiled successfully in 9147ms12:47:53
+
+ I  Your application is running here: http://127.0.0.1:8449
+ WAIT  Compiling...13:09:12
+
+ DONE  Compiled successfully in 5134ms13:09:17
+
+ I  Your application is running here: http://127.0.0.1:8449
+ DONE  Compiled successfully in 4993ms13:10:01
+
+ I  Your application is running here: http://127.0.0.1:8449
+ WAIT  Compiling...13:47:01
+
+ DONE  Compiled successfully in 13545ms13:47:14
+
+ I  Your application is running here: http://127.0.0.1:8449
+ WAIT  Compiling...14:09:15
+
+ DONE  Compiled successfully in 6997ms14:09:22
+
+ I  Your application is running here: http://127.0.0.1:8449
+ WAIT  Compiling...14:21:59
+
+ DONE  Compiled successfully in 14067ms14:22:14
+
+ I  Your application is running here: http://127.0.0.1:8449
+ WAIT  Compiling...14:23:01
+
+ DONE  Compiled successfully in 12728ms14:23:14
+
+ I  Your application is running here: http://127.0.0.1:8449
+ WAIT  Compiling...14:29:47
+
+ DONE  Compiled successfully in 13257ms14:30:00
+
+ I  Your application is running here: http://127.0.0.1:8449
+ WAIT  Compiling...15:47:18
+
+ DONE  Compiled successfully in 12611ms15:47:31
+
+ I  Your application is running here: http://127.0.0.1:8449
+ WAIT  Compiling...16:06:46
+
+ DONE  Compiled successfully in 4829ms16:06:51
+
+ I  Your application is running here: http://127.0.0.1:8449
