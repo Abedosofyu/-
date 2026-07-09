@@ -417,11 +417,85 @@ export default {
 }
 .tit_img{
 	margin-top: 63px;
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  height: auto;
 }
 .tips_msg{
 	color: #4887FF;
 	font-size: 14px;
 	margin-top: 30px;
 	margin-bottom: 34px;
+}
+
+@media screen and (max-width: 980px) {
+  .login-wrapper {
+    min-height: 100vh;
+    height: auto;
+    padding: 24px 16px;
+
+    .top-nav {
+      padding-top: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 520px;
+      height: auto;
+      min-height: 0;
+      left: auto;
+      top: auto;
+      transform: none;
+      margin: 24px auto 0;
+      overflow: visible;
+      background-position: center;
+      background-size: cover;
+
+      .left {
+        display: none;
+      }
+
+      .right {
+        width: 100%;
+
+        .login-main-content {
+          height: auto;
+          min-height: 420px;
+          padding: 36px 28px 32px;
+        }
+      }
+    }
+  }
+
+  .tit_img {
+    margin: 0 auto;
+  }
+
+  .tips_msg {
+    text-align: center;
+    margin-top: 24px;
+    margin-bottom: 28px;
+  }
+}
+
+@media screen and (max-width: 520px) {
+  .login-wrapper {
+    padding: 16px 10px;
+
+    .container {
+      max-width: none;
+      border-radius: 8px;
+
+      .right .login-main-content {
+        min-height: 400px;
+        padding: 30px 18px 26px;
+      }
+    }
+  }
+
+  .tit_img {
+    max-width: 260px;
+  }
 }
 </style>

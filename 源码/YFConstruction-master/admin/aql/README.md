@@ -10,3 +10,8 @@
 - `../sql/zhgd_job.sql`
 - `../sql/zhgd_seata.sql`
 - `../sql/20_highway_maintenance_increment.sql`
+- `../sql/30_highway_frontend_menu.sql`
+- `../sql/32_highway_real_config_and_home_menu.sql`
+- `../sql/31_highway_frontend_scope_only.sql`
+
+`31_highway_frontend_scope_only.sql` 必须在 `32_highway_real_config_and_home_menu.sql` 之后执行，这样精简后的系统管理可以保留 AIBOX 接入设置和首页大屏设置。

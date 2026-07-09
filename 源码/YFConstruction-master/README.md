@@ -1,175 +1,103 @@
+# 公路养护智慧综合管控平台
 
-<div align="center" >
-    <img src="https://foruda.gitee.com/avatar/1728719990621654075/13695585_qingyun-software_1728719990.png!avatar100" />
-</div>
+本项目基于原智慧工地基座二次开发，当前业务聚焦“AIBox报警接入 -> 报警中心 -> 养护工单流转 -> 首页/大屏实时展示”的最后一公里闭环。
 
-<div align="center">
+## 技术栈
 
-智慧工地管理系统Java版本
+- 后端：Java 17、Spring Boot/Spring Cloud、Nacos、MyBatis-Plus
+- 数据库：MySQL 8.x，默认本机账号 `root/root`
+- 缓存/中间件：Redis、RabbitMQ、XXL-JOB、Seata，按本机现有环境适配
+- 前端：Vue2、Element UI、ECharts
 
-</div>
+## 目录说明
 
-<div align="center" >
-    <a href="https://www.sdyingfeng.cn">
-        <img src="https://img.shields.io/badge/Licence-apache2.0-green.svg?style=flat" />
-    </a>
-    <a href="https://www.sdyingfeng.cn">
-        <img src="https://img.shields.io/badge/Edition-5.4-blue.svg" />
-    </a>
-     <a href="https://gitee.com/ZhongBangKeJi/CRMEB/repository/archive/master.zip">
-        <img src="https://img.shields.io/badge/Download-240m-red.svg" />
-    </a>
-</div>
+```text
+admin/               后端微服务工程
+  gateway/           统一网关，默认 8443
+  authorization/     登录鉴权
+  admin/             用户、部门、角色权限
+  build/             公路养护业务后台
+  datarecept/        AIBox HTTP/WebSocket 数据接收
+  sql/               MySQL8 初始化与增量脚本
+  aql/               兼容说明，实际脚本仍在 sql/
+front/               Vue2 管理端
+文档/                改造方案、业务逻辑、AIBox接入与部署说明
+```
 
-#### 
+## 数据库初始化
 
-<div align="center">
+进入 `admin/sql` 后按顺序执行：
 
-[官网](https://sdyingfeng.cn/?gongdi) |
-[在线体验](http://zhgd.sdyingfeng.cn) |
-[宽屏预览](https://gitee.com/qingyun-software/YFConstruction/blob/master/README.md) 
+```powershell
+cmd /c "mysql --default-character-set=utf8mb4 -uroot -proot < 00_mysql8_create_databases.sql"
+cmd /c "mysql --default-character-set=utf8mb4 -uroot -proot zhgd_build < zhgd_build.sql"
+cmd /c "mysql --default-character-set=utf8mb4 -uroot -proot zhgd_nacos < zhgd_nacos.sql"
+cmd /c "mysql --default-character-set=utf8mb4 -uroot -proot zhgd_job < zhgd_job.sql"
+cmd /c "mysql --default-character-set=utf8mb4 -uroot -proot zhgd_seata < zhgd_seata.sql"
+cmd /c "mysql --default-character-set=utf8mb4 -uroot -proot < 20_highway_maintenance_increment.sql"
+cmd /c "mysql --default-character-set=utf8mb4 -uroot -proot < 30_highway_frontend_menu.sql"
+cmd /c "mysql --default-character-set=utf8mb4 -uroot -proot < 32_highway_real_config_and_home_menu.sql"
+cmd /c "mysql --default-character-set=utf8mb4 -uroot -proot < 31_highway_frontend_scope_only.sql"
+```
 
-</div>
+`31` 必须最后执行，用于屏蔽原基座无关功能，仅保留公路养护管控和精简系统管理。
 
-<div align="center">
-    如果对您有帮助，您可以点右上角 "Star" ❤️ 支持一下 谢谢！
-</div>
+## AIBox 接入
 
----
+AIBox 侧主动访问平台地址，推荐走网关或 Nginx 统一入口：
 
-### 📖 简介：
+```text
+HTTP报警:   http://服务器IP或域名:端口/datarecept/aibox/alarm
+HTTP心跳:   http://服务器IP或域名:端口/datarecept/aibox/heartbeat
+WebSocket: ws://服务器IP或域名:端口/datarecept/aibox/ws?device_id=AOX-H01-001
+```
 
-萤丰 开源智慧工地系统Java版，基于微服务架构+Java+Spring Cloud +Uni-App +MySql开发，在微信公众号、小程序、H5、移动端都能使用，代码全开源无加密，独立部署，二开很方便，还支持免费商用，自用、做二开项目都很合适。
+使用 HTTPS 时 WebSocket 需改为 `wss://`。Nginx 代理 WebSocket 时必须透传 `Upgrade`、`Connection` 头，并设置较长超时时间。
 
-萤丰开源智慧工地Java版本：https://gitee.com/qingyun-software/YFConstruction
+## 工单与权限
 
+工单流转：
 
-系统代码全开源无加密，独立部署、二开方便，适用于建筑公司、建筑集团、房地产公司等各种业务需求。利用互联网与AI技术,以建筑工地为核心,支持视频监控、工地实名制、安全帽识别、反光背心、抽烟等多模型同步对接。
+```text
+AIBox报警/监管手动提单 -> 自动/手动形成工单 -> 养护端接单 -> 整改提交 -> 监管端审核 -> 闭环归档
+```
 
----
+权限分级：
 
-### 💡 系统亮点：
->1.SpringBoot 框架开发业界主流。  </br>
->2.【前端】Web PC 管理端 Vue + Element UI。<br>
->3.【前端】移动端使用 Uni-app 框架，前后端分离开发。<br>
->4.标准RESTful 接口、标准数据传输，逻辑层次更明确，更多的提高api复用。<br>
->5.支持Redis队列，降低流量高峰，解除耦合，高可用。<br>
->6.数据导出，方便个性化分析。<br>
->7.数据统计分析,使用ECharts图表统计，实现多种统计分析。<br>
->8.Spring Security 权限管理，后台多种角色，多重身份权限管理，权限可以控制到按钮级别的操作。<br>
->9.Vue表单生成控件，拖拽配置表单，减少前端重复表单工作量，提高前端开发效率。<br>
->9.Uniapp生成小程序、H5、移动端都能使用<br>
----
+- 管理端：公路养护全部页面、配置和按钮权限。
+- 监管/监督端：报警误报、手动提单、工单审核、工单关闭、AIBox配置、首页管理。
+- 养护处理端：工单接单、整改提交、报警误报，不具备手动提单和审核关闭权限。
+- 只读/演示端：仅查看页面。
 
-### 💻 运行环境及框架：
-~~~
-1.	WEB Pc 管理后台使用Vue + Element UI 开发 兼容主流浏览器 ie11+
-2.	后台服务 Java SpringBoot + Mybatis + Mysql + redis
-3.	运行环境 linux和windows等都支持,只要有Java环境和对应的数据库 redis
-4.	运行条件 Java 1.8 Mysql5.7
-~~~
----
+后端已对关键动作做按钮权限校验，并对工单租户、项目、养护部门范围做校验，避免仅靠前端隐藏按钮。
 
-### 🔧 Java项目框架 和 WEB PC 项目运行环境
-~~~
-1. SpringBoot 2.2.5.RELEASE
-2. Jdk 1.8
-3. Maven 3.5.0+   
-4. Mysql 5.7.20 
-5. Redis (版本不限)
-6. Nacos（1.2.1)
-5. npm 8.19.1
-6. node v14.18.0
-7. vue 2.x
-8. element ui 2.13
-~~~
+## 启动与构建
 
----
+后端编译：
 
-### 🧭 项目代码包介绍
-~~~
-1. admin     WEB程序         Java SpringBoot + mybatis
-   ├── admin         -- 系统管理模块和用户管理模块
-   ├── authorization -- 登录鉴权模块
-   ├── core          -- 通用的代码和工具类
-   ├── crm           -- 客户管理模块（租户相关）
-   ├── gateway       -- 网关模块
-   ├── oa            -- OA模块（审批相关）
-   ├── work          -- 项目管理模块（任务分配相关）
-   ├── build         -- 智慧工地功能模块（核心业务）
-   ├── dataagg       -- 数据聚合模块
-   ├── datarecept    -- 数据接收模块
-   ├── message       -- 消息发送模块
-   ├── xxl-job-admin -- 定时任务模块
-   └── workflow      -- 工作流模块
-2. front     PC端管理端       VUE + ElementUi
-3. 接口文档   Api对应的接口文档也可以部署项目后查看
-~~~
+```powershell
+cd admin
+mvn -pl build -am -DskipTests compile
+mvn -pl datarecept -am -DskipTests compile
+```
 
----
+前端构建：
 
-### 🎬 系统演示：
+```powershell
+cd front
+npm install
+npm run build
+```
 
+常用本地端口：
 
-1、PC端演示： http://zhgd.sdyingfeng.cn <br>
+- 前端：`http://127.0.0.1:8449`
+- 网关：`http://127.0.0.1:8443`
+- AIBox接收服务：通过网关访问 `/datarecept/aibox/**`
 
-请联系客服获取,客服微信：lhl-bmy-bhw
+## 当前交付范围
 
-~~~
-项目端账号：15854827610 密码：联系客服
-
-监管端账号：13241588504  密码：联系客服
-~~~
- 
-
-2、大屏端演示：http://zhgd.sdyingfeng.cn/njv<br>
-~~~
-项目端账号：15854827610 密码：联系客服
-监管端账号：13241588504 密码：联系客服
-~~~
-
-3、移动端APP演示：
-~~~
- 项目端APP下载地址:http://zhgd.sdyingfeng.cn/apk/xmapk/gd.apk
- 项目端账号：15854827610  密码：联系客服
-
- 移动端监管端APP下载地址：http://zhgd.sdyingfeng.cn/apk/jgapk/gd.apk
- 监管端账号：13241588504 密码：联系客服
-~~~
-
----
-
-###  📞 联系我们
-
-如果您有任何疑问或需要咨询，欢迎与我们联系：
-~~~
-客服微信：lhl-bmy-bhw
-吕经理： 13241588504（微信同号）
-~~~
-
----
-
-###  📺 架构图
-
-![输入图片说明](readme/jiagoutu.jpg)
-![输入图片说明](readme/gailan.png)
----
-
-### 🔔 使用须知
-1.允许用于个人学习、毕业设计、教学案例、公益事业、商业使用;<br>
-2.如果商用必须保留版权信息，请自觉遵守;<br>
-3.禁止将本项目的代码和资源进行任何形式的出售，产生的一切任何后果责任由侵权者自负。<br>
-
----
-### 🪪 版权信息
-本项目包含的第三方源码和二进制文件之版权信息另行标注。<br>
-版权所有Copyright © 2017-2024 by 萤丰信息 (https://www.sdyingfeng.cn)<br>
-All rights reserved。<br>
-著作权所有者为山东萤丰信息技术有限公司。<br>
-
----
-
-
-
-
-
+- 首页改造为公路养护指挥大屏，展示历史 AIBox 报警、实时报警、实时上线视频组和快捷视频组转播。
+- 公路养护管控包含视频组管理、报警中心、养护工单中心、接入链接配置、首页管理。
+- 系统管理已收敛为员工部门、角色权限、AIBOX接入设置、首页大屏设置。
+- 前端屏蔽通用网络错误弹框，避免大屏轮询或 AIBox链路短暂波动影响值守界面。

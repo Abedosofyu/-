@@ -4,7 +4,8 @@
  目标:
  - 新增 AIBOX 接入链接配置表、首页大屏管理配置表
  - 写入可直接用于本机联调的真实预设配置数据
- - 公路养护管控菜单补充“接入链接配置”“首页管理”
+- 公路养护管控菜单补充“接入链接配置”“首页管理”
+- 系统管理补充“AIBOX接入设置”“首页大屏设置”
  - 首页仍承载指挥大屏，继续隐藏独立“指挥大屏”子菜单入口
 */
 
@@ -167,6 +168,37 @@ ON DUPLICATE KEY UPDATE
   `status`=VALUES(`status`),
   `remarks`=VALUES(`remarks`);
 
+SET @manage_menu_id := (
+  SELECT `menu_id`
+  FROM `wk_admin_menu`
+  WHERE `tenant_id` = @tenant_id
+    AND `parent_id` = 0
+    AND `realm` = 'manage'
+  ORDER BY `menu_id`
+  LIMIT 1
+);
+
+INSERT INTO `wk_admin_menu`
+  (`menu_id`,`parent_id`,`icon`,`menu_name`,`sort`,`realm`,`realm_url`,`realm_module`,`path`,`active_path`,`component`,`is_disabled`,`menu_type`,`is_hide`,`status`,`remarks`,`tenant_id`,`copy_id`)
+SELECT 30990105, @manage_menu_id, 'wk wk-setting', CONVERT(0x4149424F58E68EA5E585A5E8AEBEE7BDAE USING utf8mb4), 20, 'highwayIntegration', NULL, NULL, 'aibox-integration', NULL, 'build/integration/index', '0', 2, '0', 1, CONVERT(0xE69C8DE58AA1E599A8E983A8E7BDB2E697B6E79A844149424F58E68EA5E585A5E58F82E695B0E9858DE7BDAE USING utf8mb4), @tenant_id, NULL
+WHERE @manage_menu_id IS NOT NULL
+UNION ALL
+SELECT 30990106, @manage_menu_id, 'wk wk-manage', CONVERT(0xE9A696E9A1B5E5A4A7E5B18FE8AEBEE7BDAE USING utf8mb4), 21, 'highwayHomeManage', NULL, NULL, 'highway-home', NULL, 'build/homeconfig/index', '0', 2, '0', 1, CONVERT(0xE9A696E9A1B5E5A4A7E5B18FE588B7E696B0E38081E7AE97E6B395E38081E9BB98E8AEA4E8BDACE692ADE7BB84E9858DE7BDAE USING utf8mb4), @tenant_id, NULL
+WHERE @manage_menu_id IS NOT NULL
+ON DUPLICATE KEY UPDATE
+  `parent_id`=VALUES(`parent_id`),
+  `icon`=VALUES(`icon`),
+  `menu_name`=VALUES(`menu_name`),
+  `sort`=VALUES(`sort`),
+  `realm`=VALUES(`realm`),
+  `path`=VALUES(`path`),
+  `component`=VALUES(`component`),
+  `is_disabled`=VALUES(`is_disabled`),
+  `menu_type`=VALUES(`menu_type`),
+  `is_hide`=VALUES(`is_hide`),
+  `status`=VALUES(`status`),
+  `remarks`=VALUES(`remarks`);
+
 UPDATE `wk_admin_menu`
 SET `is_hide` = '1', `status` = 0
 WHERE `tenant_id` = @tenant_id
@@ -174,7 +206,7 @@ WHERE `tenant_id` = @tenant_id
 
 DELETE FROM `wk_admin_role_menu`
 WHERE `tenant_id` = @tenant_id
-  AND `menu_id` IN (30990001,30990005,30990006);
+  AND `menu_id` IN (30990001,30990005,30990006,30990105,30990106);
 
 INSERT INTO `wk_admin_role_menu` (`role_id`,`menu_id`,`tenant_id`)
 SELECT r.role_id, m.menu_id, @tenant_id
@@ -182,16 +214,38 @@ FROM (
   SELECT 180280 AS role_id UNION ALL
   SELECT 180283 UNION ALL
   SELECT 180284 UNION ALL
-  SELECT 180281 UNION ALL
   SELECT 180285 UNION ALL
   SELECT 180305 UNION ALL
   SELECT 180306
 ) r
 JOIN (
-  SELECT 30990005 AS menu_id UNION ALL SELECT 30990006
+  SELECT 30990005 AS menu_id UNION ALL SELECT 30990006 UNION ALL SELECT 30990105 UNION ALL SELECT 30990106
 ) m;
 
 USE `zhgd_nacos`;
+
+INSERT INTO `config_info_route`
+  (`route_id`,`uri`,`predicates`,`filters`,`orders`,`description`,`intercept`,`status`,`create_time`,`update_time`)
+VALUES
+  ('datarecept-aibox',
+   'lb://datarecept',
+   '[{"name":"Path","args":{"pattern":"/datarecept/aibox/**"}}]',
+   '[]',
+   10,
+   'AIBOX摇光智能盒数据上报接口(免Admin-Token)',
+   0,
+   1,
+   NOW(),
+   NOW())
+ON DUPLICATE KEY UPDATE
+  `uri`=VALUES(`uri`),
+  `predicates`=VALUES(`predicates`),
+  `filters`=VALUES(`filters`),
+  `orders`=VALUES(`orders`),
+  `description`=VALUES(`description`),
+  `intercept`=VALUES(`intercept`),
+  `status`=VALUES(`status`),
+  `update_time`=NOW();
 
 UPDATE `config_info_route`
 SET `predicates`='[{"name":"Path","args":{"pattern":"/build/home/**,/build/videogrp/**,/build/alarmcenter/**,/build/workorder/**"}}]',

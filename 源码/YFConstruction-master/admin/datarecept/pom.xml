@@ -21,6 +21,10 @@
 			<artifactId>core</artifactId>
 			<version>${core.version}</version>
 		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-websocket</artifactId>
+		</dependency>
 
 		<!--HJ212协议数据转换所需包-->
 		<dependency>

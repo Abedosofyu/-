@@ -121,7 +121,7 @@ service.interceptors.response.use(
     if (error.response) {
       const response = error.response
       if (response.status == 500) {
-        errorMessage('网络错误，请检查您的网络')
+        // 公路养护平台大屏与AIBOX链路会高频轮询，通用网络错误不再弹框干扰值守。
       } else if (response.data && response.data.msg) {
         errorMessage(response.data.msg)
       }

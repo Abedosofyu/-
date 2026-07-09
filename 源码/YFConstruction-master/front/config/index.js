@@ -31,6 +31,11 @@ module.exports = {
           '^/file': ''
         }
       },
+      '/datarecept': {
+        target: 'http://127.0.0.1:8443/',
+        changeOrigin: true,
+        ws: true
+      },
     },
 
     // Various Dev Server settings
